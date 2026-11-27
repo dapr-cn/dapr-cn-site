@@ -1,0 +1,69 @@
+{
+  "runId": "20261127T223822Z-1ef7ac",
+  "startedAt": "2026-11-27T22:38:22.832Z",
+  "backlogBefore": {
+    "new": 18,
+    "changed": 1,
+    "backfill": 39,
+    "fresh": 0,
+    "adopted": 13,
+    "skipped": 0,
+    "blocked": 0
+  },
+  "placed": [
+    {
+      "id": "blog:2026/10/22/dapr-v1.19-is-now-available",
+      "targetPath": "src/content/post/202610-dapr-v1.19-is-now-available/index.md",
+      "action": "created",
+      "createdDirectory": "/home/newbe36524/repos/hagi/dapr-cn-mono/repos/dapr-cn-site/src/content/post/202610-dapr-v1.19-is-now-available",
+      "previousText": null,
+      "manifestBefore": null,
+      "entry": {
+        "kind": "blog",
+        "sourceUrl": "https://blog.dapr.io/posts/2026/10/22/dapr-v1.19-is-now-available/",
+        "sourceRef": "2026-10-22T03:00:00+00:00",
+        "sourceHash": "sha256:69b13865df6919883a8f84b1811636b49c8da43dacc5f4b3c0487ac0aabac495",
+        "targetPath": "src/content/post/202610-dapr-v1.19-is-now-available/index.md",
+        "status": "translated",
+        "attempts": 0,
+        "translatedAt": "2026-11-27T22:38:29.677Z"
+      },
+      "flags": [
+        "external image not checked: https://blog.dapr.io/posts/2026/10/22/dapr-v1.19-is-now-available/dapr-release-1.19-v3.png",
+        "glossary: \"bucket\" is used in the source; the preferred translation \"存储桶\" is not in the draft",
+        "glossary: \"closer\" is used in the source; the preferred translation \"关闭器\" is not in the draft",
+        "glossary: \"Dashboard\" is used in the source; the preferred translation \"Dashboard\" is not in the draft",
+        "glossary: \"family\" is used in the source; the preferred translation \"族\" is not in the draft",
+        "glossary: \"resolver\" is used in the source; the preferred translation \"解析器\" is not in the draft",
+        "glossary: \"Routing\" is used in the source; the preferred translation \"Routing\" is not in the draft",
+        "glossary: \"scope\" is used in the source; the preferred translation \"作用域\" is not in the draft",
+        "glossary: \"span\" is used in the source; the preferred translation \"跨度\" is not in the draft",
+        "glossary: \"Stable\" is used in the source; the preferred translation \"Stable（稳定）\" is not in the draft",
+        "glossary: \"stateful history\" is used in the source; the preferred translation \"有状态历史记录\" is not in the draft",
+        "glossary: \"trust bundle\" is used in the source; the preferred translation \"信任包\" is not in the draft",
+        "glossary: \"broker\" is kept in English but is missing from the draft",
+        "glossary: \"keepalive\" is kept in English but is missing from the draft",
+        "glossary: \"state store\" is kept in English but is missing from the draft",
+        "glossary: \"Bulk Publish\" is kept in English but is missing from the draft",
+        "glossary: \"child workflow\" is kept in English but is missing from the draft",
+        "glossary: \"Dapr runtime\" is kept in English but is missing from the draft",
+        "glossary: \"history event\" is kept in English but is missing from the draft",
+        "glossary: \"placement service\" is kept in English but is missing from the draft",
+        "glossary: \"Scheduler service\" is kept in English but is missing from the draft",
+        "glossary: \"Search API\" is kept in English but is missing from the draft",
+        "glossary: \"service invocation\" is kept in English but is missing from the draft",
+        "glossary: \"stateful workflow\" is kept in English but is missing from the draft",
+        "glossary: \"streaming subscription\" is kept in English but is missing from the draft",
+        "glossary: \"workflow access policy\" is kept in English but is missing from the draft",
+        "glossary: \"Workflow Client\" is kept in English but is missing from the draft",
+        "glossary: \"KiNd\" is kept in English but is missing from the draft",
+        "glossary: \"handler\" is kept in English but is missing from the draft",
+        "glossary: \"Dashboard\" is kept in English but is missing from the draft",
+        "glossary: \"Routing\" is kept in English but is missing from the draft"
+      ],
+      "placedAt": "2026-11-27T22:38:29.677Z"
+    }
+  ],
+  "failed": [],
+  "rollbacks": []
+}
