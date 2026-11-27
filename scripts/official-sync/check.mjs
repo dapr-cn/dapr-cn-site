@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Checks a draft translation before it is placed. Hard rules are errors (the draft is not placed); soft concerns
-// are flags (listed in the run report). Pure checks in checkDraft(); the CLI loads the source and the context.
+// are flags (listed in the run report). checkDraft() holds the checks; the CLI loads the source and the context.
 //   node scripts/official-sync/check.mjs --id <id> --draft <file> [--source-file <md>] [--json] [--site <dir>]
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
+import { bodyHeadingsStartAtH2 } from '../lib/body-headings.mjs';
+import { asciiHeadingIds } from '../lib/heading-ids.mjs';
 import { DEFAULT_SITE_ROOT, loadConfig } from './lib/config.mjs';
 import { parseCli, fail } from './lib/cli.mjs';
 import { glossaryFlags, loadGlossary } from './lib/glossary.mjs';
@@ -67,12 +70,25 @@ export function allUrls(text) {
 
 const externalImages = (body) => [...stripCode(body).matchAll(/!\[[^\]]*\]\(\s*(https?:\/\/[^)\s]+)/g)].map((match) => match[1]);
 
+let siteProcessor;
+
+/**
+ * The headings of a Markdown body as the site renders them: `{ depth, id, text }` in document order. The processor
+ * is the site's own (`markdown.processor` in astro.config.mjs with the same two hast plugins), so the ids are the
+ * ids the page gets. Syntax highlighting is off: it does not change heading text.
+ */
+export async function siteHeadings(body) {
+  siteProcessor ??= createSatteriMarkdownProcessor({ hastPlugins: [bodyHeadingsStartAtH2, asciiHeadingIds], syntaxHighlight: false });
+  const { metadata } = await (await siteProcessor).render(body);
+  return metadata.headings.map(({ depth, slug, text }) => ({ depth, id: slug, text }));
+}
+
 /**
  * `draft`: the translated file text. `target`: { kind: 'page'|'blog', path }. `source`: { id, sourceUrl, markdown }.
  * `context`: { translationAuthor, authors: Set<string>, glossary }.
  * Returns `{ errors, flags }`.
  */
-export function checkDraft({ draft, target, source, context }) {
+export async function checkDraft({ draft, target, source, context }) {
   const errors = [];
   const flags = [];
   const addError = (message) => errors.push(message);
@@ -137,12 +153,35 @@ export function checkDraft({ draft, target, source, context }) {
       });
     }
 
-    const sourceLinks = new Set(linkTargets(sourceBody));
-    const draftLinks = new Set(linkTargets(body));
+    // External links must match the source one for one. Anchors (`#...`) are checked against headings below.
+    const isAnchor = (link) => link.startsWith('#');
+    const sourceLinks = new Set(linkTargets(sourceBody).filter((link) => !isAnchor(link)));
+    const draftLinks = new Set(linkTargets(body).filter((link) => !isAnchor(link)));
     for (const link of sourceLinks) if (!draftLinks.has(link)) addError(`link target from the source is missing in the draft: ${link}`);
     for (const link of draftLinks) {
-      if (!sourceLinks.has(link) && link !== source.sourceUrl && !link.startsWith('#')) {
-        addError(`link target not in the source: ${link}`);
+      if (!sourceLinks.has(link) && link !== source.sourceUrl) addError(`link target not in the source: ${link}`);
+    }
+
+    // Anchors. Each draft anchor must be the id of a heading of the draft. Each source anchor must have a draft anchor
+    // to the same heading, found by position (the source and the draft have the same heading sequence, checked above),
+    // not by the same text: the translated heading has its own id.
+    const sourceAnchors = [...new Set(linkTargets(sourceBody).filter(isAnchor))];
+    const draftAnchors = new Set(linkTargets(body).filter(isAnchor));
+    const sourceHeadingList = await siteHeadings(sourceBody);
+    const draftHeadingList = await siteHeadings(body);
+    const draftIds = new Set(draftHeadingList.map((heading) => heading.id));
+    for (const anchor of draftAnchors) {
+      if (!draftIds.has(anchor.slice(1))) addError(`anchor ${anchor} in the draft is not the id of a heading in the draft`);
+    }
+    if (sourceAnchors.length > 0 && sourceHeadingList.length !== draftHeadingList.length) {
+      addError(`cannot pair the source anchors: the source has ${sourceHeadingList.length} headings, the draft ${draftHeadingList.length}`);
+    }
+    for (const anchor of sourceAnchors) {
+      const index = sourceHeadingList.findIndex((heading) => heading.id === anchor.slice(1));
+      if (index === -1) {
+        flags.push(`source anchor ${anchor} is not the id of a source heading: not checked`);
+      } else if (draftHeadingList[index] && !draftAnchors.has(`#${draftHeadingList[index].id}`)) {
+        addError(`the source anchor ${anchor} has no translated anchor to the same heading (expected #${draftHeadingList[index].id} in the draft)`);
       }
     }
   }
@@ -187,7 +226,7 @@ async function main(argv) {
   const target = { kind, path: targetFor(flags.id, entry, config) };
   const glossary = await loadGlossary(path.join(siteRoot, config.glossary.path));
   const context = { translationAuthor: config.translationAuthor, authors: await listAuthors(siteRoot), glossary };
-  const result = checkDraft({
+  const result = await checkDraft({
     draft: await readFile(flags.draft, 'utf8'),
     target,
     source: { id: flags.id, sourceUrl: sourceUrlForId(flags.id, config.sources.blog.origin), markdown },

@@ -41,7 +41,7 @@ export async function placeItem({ siteRoot, runId, id, draftText, source, config
   const manifest = (await readManifest(paths.manifest)) ?? emptyManifest();
   const previous = manifest.entries[id];
   const targetPath = targetFor(id, previous, config);
-  const result = checkDraft({
+  const result = await checkDraft({
     draft: draftText,
     target: { kind: id.startsWith('page:') ? 'page' : 'blog', path: targetPath },
     source,
