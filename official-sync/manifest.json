@@ -23,6 +23,17 @@
       "translatedAt": null,
       "checksum": "sha256:29195b09129fe67b1668021744c4af34fec765c61da384c6a1f57db1436a5d77"
     },
+    "blog:2026/10/22/dapr-v1.19-is-now-available": {
+      "kind": "blog",
+      "sourceUrl": "https://blog.dapr.io/posts/2026/10/22/dapr-v1.19-is-now-available/",
+      "sourceRef": "2026-10-22T03:00:00+00:00",
+      "sourceHash": "sha256:69b13865df6919883a8f84b1811636b49c8da43dacc5f4b3c0487ac0aabac495",
+      "targetPath": "src/content/post/202610-dapr-v1.19-is-now-available/index.md",
+      "status": "translated",
+      "attempts": 0,
+      "translatedAt": "2026-11-27T22:38:29.677Z",
+      "checksum": "sha256:2ac8bf2c4799e2a7593c55e0ad3a9d3587ca5742c9a1446fc660645b4aeca60d"
+    },
     "page:ai": {
       "kind": "page",
       "sourceUrl": "https://dapr.io/ai/",
