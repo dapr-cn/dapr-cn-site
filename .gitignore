@@ -8,3 +8,7 @@ dist/
 
 # Local deja session-rule export (auto-extracted from agent sessions; not committed)
 .deja/
+
+# Official content sync: the run lock and temporary files are never committed
+official-sync/runs/run.lock
+official-sync/**/*.tmp

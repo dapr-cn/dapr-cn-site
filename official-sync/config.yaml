@@ -1,0 +1,39 @@
+# Official content sync for cn.dapr.io (scripts/official-sync).
+# Maintained by hand. The scripts read this file and never write it.
+
+# Author profile (src/content/authors/<id>/) that names every AI-assisted translated post.
+translationAuthor: ai-translation
+
+git:
+  # The site repository must be clean and on this branch before a scheduled run starts.
+  defaultBranch: main
+
+sources:
+  pages:
+    # Official Markdown pages: content/<path>/_index.md in dapr/website, published at https://dapr.io/<path>/.
+    repo: dapr/website
+    # Branch that `scan` reads for the current source.
+    branch: master
+    # Commit the adapted pages were translated from. `adopt` hashes the sources at this ref.
+    pinnedRef: "460d369"
+    contentDir: content
+  blog:
+    # Official blog: the sitemap is the full history (required), the feed adds titles (optional).
+    origin: https://blog.dapr.io
+    sitemapPath: /sitemap.xml
+    feedPath: /index.xml
+    # Date of the newest translated blog post (Dapr v1.11, 2023-06-12, adopted). Posts dated after it are `new`, the rest `backfill`.
+    baselineDate: "2023-06-12"
+
+limits:
+  # Items picked per run, and the total size (bytes of source Markdown) picked per run.
+  maxItems: 3
+  # 120000 fits the longest current official post (about 81 KB of Markdown, Dapr v1.19); a post over the limit is listed, not picked.
+  maxSourceBytes: 120000
+
+# Official items the sync must never pick. Each needs a reason a person can read.
+exclusions: []
+
+glossary:
+  # Docs glossary, read only (relative to the site root). Its `terms` and `doNotTranslate` lists are used.
+  path: ../v1.19_zh/translations/locales/zh-CN/glossary/glossary.json

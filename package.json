@@ -14,7 +14,15 @@
     "verify:parity": "node scripts/verify-url-parity.mjs",
     "verify:content": "node scripts/verify-content.mjs",
     "verify": "pnpm run build && pnpm run verify:parity && pnpm run verify:content",
-    "convert:front-matter": "node scripts/convert-front-matter.mjs"
+    "convert:front-matter": "node scripts/convert-front-matter.mjs",
+    "official:test": "node --test tests/official-sync-*.test.mjs",
+    "official:scan": "node scripts/official-sync/scan.mjs",
+    "official:status": "node scripts/official-sync/status.mjs",
+    "official:adopt": "node scripts/official-sync/adopt.mjs",
+    "official:check": "node scripts/official-sync/check.mjs",
+    "official:place": "node scripts/official-sync/place.mjs",
+    "official:rollback": "node scripts/official-sync/rollback.mjs",
+    "official:run": "node scripts/official-sync/run.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.8",

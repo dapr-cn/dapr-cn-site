@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "entries": {
+    "blog:2022/07/08/dapr-v1.8-is-now-available": {
+      "kind": "blog",
+      "sourceUrl": "https://blog.dapr.io/posts/2022/07/08/dapr-v1.8-is-now-available/",
+      "sourceRef": "2022-07-08T07:00:00-07:00",
+      "sourceHash": "sha256:c0fc3635a3b20535c16b8a91a841e20b141c7e09edaf44019a7c2541b469dd45",
+      "targetPath": "src/content/post/202207-dapr-release-18/index.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:03c6e2a97d30dc6d09d06a30000a4d0c7e7406d7eb9d07fed361fe1ea12c6634"
+    },
+    "blog:2023/06/12/dapr-v1.11-is-now-available": {
+      "kind": "blog",
+      "sourceUrl": "https://blog.dapr.io/posts/2023/06/12/dapr-v1.11-is-now-available/",
+      "sourceRef": "2023-06-12T07:00:00-07:00",
+      "sourceHash": "sha256:44918e46ba3e3b68fd0f041d035c3441357d8eee1203f61e2c83821309614007",
+      "targetPath": "src/content/post/202306-dapr-release-111/index.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:29195b09129fe67b1668021744c4af34fec765c61da384c6a1f57db1436a5d77"
+    },
+    "page:ai": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/ai/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:6a5dfb3878e8b678bedf0dd4c6b293e1c7778ec4f953571118d65736bdc59650",
+      "targetPath": "src/content/site/ai.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:3a4185d41fbd90af0ed4d3a34cdbeca472dc4b9ce7cb5c988f446ee70a3b6d20"
+    },
+    "page:community": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/community/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:ce4f226b3e9ccc6bcc1afa5577b9714c4231ed603aaa01f41f47e33cd7882a90",
+      "targetPath": "src/content/site/community.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:a1431dfc04d99936c47d184d94b124c200dd2bf16e586de55423b94b795d0618"
+    },
+    "page:community/program": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/community/program/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:462b2d05e77320bb35c24168f473138d7acb6a69a99ff1d7d48bcc6099326eb5",
+      "targetPath": "src/content/site/community/program.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:4a86c1d33bdb6e00e3b71a7da821fa957348331ebf5ecbc89431f1306d6f580a"
+    },
+    "page:enterprise": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/enterprise/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:81873afc151ac75ef632f18bcc09c5f0ea44e02e90354f39390a69460bf22eab",
+      "targetPath": "src/content/site/enterprise.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:d79247df6444b21444e0e8cc28d6910aa47bd7ea0d27428b90f9167ded004ea5"
+    },
+    "page:events": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/events/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:1b23027a07ec36d96f0ae0cb51a2acdfa2e7718d225de0c8640418c56f6465d2",
+      "targetPath": "src/content/site/events.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:00d8e3ab6e5f9a1efc09f4485e31e19e7692d5862774bc828a91ed2be9187f0a"
+    },
+    "page:events/dapr-day-2025": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/events/dapr-day-2025/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:2c9a5eb5853e88ede2f5794e98809021383d26493740980fdbdba2191fab85c7",
+      "targetPath": "src/content/site/events/dapr-day-2025.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:f17efc9b3f978324690d9c20a77c3030639488a9642ba47175d91a1c42843684"
+    },
+    "page:events/dapr-day-2026": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/events/dapr-day-2026/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:d9b08c200ed2878810cf36b5a093f919511fc5b5d33fd3759b645643fa85b22e",
+      "targetPath": "src/content/site/events/dapr-day-2026.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:a35d0522621fc3728fcb5b4f6563ca9109c33619d1304d55dd114f9d3154b7de"
+    },
+    "page:faq": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/faq/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:c1cccc7b6f30989f7a0439efff78fe094d1d76b68d2004624aeba093561eb151",
+      "targetPath": "src/content/site/faq.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:9bd341f637865243ff2199a46becca51bf85987e2d627b5b3d5f1d049e3cf581"
+    },
+    "page:learn": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/learn/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:e7c3dc16979cd544ce56051a68caff06196b02faf4fc08e96a61dfb18f2edbc9",
+      "targetPath": "src/content/site/learn.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:68ba7608638b610b36621e9507b834720dee5eb70852caac9ec8009878ce8cfc"
+    },
+    "page:platform-engineering": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/platform-engineering/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:97f1f3089d21d13166ead2ca2ee1826a9a92ddc55cc7b13322ecd62afab4ed26",
+      "targetPath": "src/content/site/platform-engineering.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:e078cfda554c1e704062ae73ca8cfcab9b276eaeafc57956971139a3744b0e64"
+    },
+    "page:testimonials": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/testimonials/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:cc0d24e395413e1c80b7a26b9bc5416ffae1f8bfb52ff78bb27f22667b989e21",
+      "targetPath": "src/content/site/testimonials.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:77db945933699399cd1b2b2ab65569b5772ebc59f0e59f18e99f309b0ec364b5"
+    },
+    "page:workflow": {
+      "kind": "page",
+      "sourceUrl": "https://dapr.io/workflow/",
+      "sourceRef": "460d369b99d3ae5102e6909f4a7ea4f4675bb59c",
+      "sourceHash": "sha256:4439029a5eca2e4deef0d60b841939bae49710e26926a29e02007fe2bb5ad3bf",
+      "targetPath": "src/content/site/workflow.md",
+      "status": "adopted",
+      "attempts": 0,
+      "translatedAt": null,
+      "checksum": "sha256:91f7471497075a8741b566453991a17de9e2ecd13e12cc9c5c868146002ae427"
+    }
+  }
+}
