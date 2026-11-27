@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://blog.dapr.io/posts/</loc>
+    <lastmod>2026-10-22T03:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://blog.dapr.io/posts/2022/07/08/dapr-v1.8-is-now-available/</loc>
+    <lastmod>2022-07-08T03:00:00+00:00</lastmod>
+  </url>
+  <url>
+    <loc>https://blog.dapr.io/posts/2026/10/22/dapr-v1.19-is-now-available/</loc>
+    <lastmod>2026-10-22T03:00:00+00:00</lastmod>
+  </url>
+</urlset>
