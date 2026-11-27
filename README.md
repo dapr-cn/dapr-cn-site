@@ -106,10 +106,78 @@ The user-case and source-study sections are Markdown pages whose URL is their pa
 
 The homepage overview and the twelve pages in `src/content/site/` are Chinese
 adaptations of [dapr/website](https://github.com/dapr/website/tree/460d369), pinned
-to commit `460d369` (2026-11-06). This is a source snapshot, not an automatic sync
-or a Chinese mirror of docs.dapr.io. Existing Chinese posts and archives remain
-at their original URLs; `/events/` is the global events overview, while `/event/`
-is the Chinese community archive.
+to commit `460d369` (2026-11-06). They are not a Chinese mirror of docs.dapr.io.
+Existing Chinese posts and archives remain at their original URLs; `/events/` is
+the global events overview, while `/event/` is the Chinese community archive.
+
+New and changed official content is translated by a scheduled HAGI Code run
+(see [Scheduled translation of official content](#scheduled-translation-of-official-content)).
+The run only places what it checked, verifies the site, and commits locally; it
+never pushes.
+
+### Scheduled translation of official content
+
+The sync reads the official pages (`content/<path>/_index.md` in `dapr/website`,
+branch `master`) and the official blog (`blog.dapr.io`: sitemap for the full
+history, RSS for titles) from their public origin. It compares them with
+`official-sync/manifest.json` and classifies each item:
+
+| Class | Meaning | Picked |
+| --- | --- | --- |
+| `new` | no translation; a page, or a post dated after `sources.blog.baselineDate` | yes, newest first |
+| `changed` | translated (or adopted), and the source hash differs | yes, after `new` |
+| `backfill` | no translation; a post dated before the baseline | yes, last |
+| `fresh`, `adopted` | translation matches the current source | no |
+| `skipped` | excluded in `official-sync/config.yaml`, or the source cannot be read | no |
+| `blocked` | failed three times; a person releases it | no |
+
+`official-sync/config.yaml` holds the sources, the baseline, `limits.maxItems`
+(3 per run), `limits.maxSourceBytes` (120000 bytes of source Markdown per run),
+the translation author id and the exclusions. Scripts are in `scripts/official-sync/`,
+Node built-ins plus the `yaml` package. Every command below runs from this
+repository's root.
+
+```bash
+pnpm run official:test                       # the sync's own tests, no network
+pnpm run official:status                     # manifest counts and consistency, no network
+pnpm run official:scan                       # read-only: counts and the work list (reads the live sources)
+pnpm run official:scan --show blog:2026/10/22/dapr-v1.19-is-now-available   # source Markdown of one item
+pnpm run official:adopt                      # one-time: record existing translations (writes the manifest only)
+pnpm run official:check --id <id> --draft <file>      # check a draft (no write)
+pnpm run official:run start               # clean-start check, takes the run lock, records backlog
+pnpm run official:place --run <runId> --id <id> --draft <file>   # check, then place and record
+pnpm run official:place --run <runId> --id <id> --fail "<reason>" # record a failed attempt
+pnpm run official:rollback --run <runId> --reason "<why>"        # undo this run's placements
+pnpm run official:run finish --run <runId> [--notes <file>]      # write the run report, release the lock
+```
+
+Add `--json` to `official:scan`, `official:status` or `official:adopt` for machine-readable output.
+
+**Content rules** (enforced by `check`; the hard ones fail a draft, the soft ones are
+listed in the run report as flags):
+
+- A translated page keeps `title`, `description` and `source` (the official URL) in
+  its front matter, and no other keys except `intro` and `draft`.
+- A translated post's title starts with `[译]`, its `date` is a quoted
+  `YYYY-MM-DD`, its tags include `博客翻译`, and its only author is the translation
+  profile `ai-translation` (`src/content/authors/ai-translation/`). Its body begins
+  with a note that links the original post.
+- Headings (except level 1), fenced code (apart from comments), and link and image
+  targets of the source are kept. A draft may add only the link to the original.
+- No `script`, `form`, `iframe`, `embed` or `object` markup. An external image is
+  kept and listed as unchecked.
+- Terms follow the docs glossary (`repos/v1.19_zh`, read only): a term with a
+  preferred translation is flagged when the draft does not use it.
+
+**Rules for the run** (`.hagicode/prompts/dapr-cn-site-official-translation.md`):
+the run stops unless the site repository is on `main` with nothing uncommitted;
+it never pushes, branches, opens a PR, deploys or uses `--no-verify`. `pnpm run verify`
+must pass after the last placement, or the run rolls back its own placements.
+`official-sync/runs/run.lock` (ignored by git) makes one run at a time; the reports
+and journals in `official-sync/runs/` are the review trail.
+
+The manifest is written only by these scripts. Do not edit it by hand: `status`
+reports an entry whose checksum does not match, and names it.
 
 Each adapted page requires `title`, `description` and an official `source` URL.
 `intro` is optional and `draft: true` excludes a page from routes and the sitemap.
