@@ -169,7 +169,7 @@ listed in the run report as flags):
 - Terms follow the docs glossary (`repos/v1.19_zh`, read only): a term with a
   preferred translation is flagged when the draft does not use it.
 
-**Rules for the run** (`.hagicode/prompts/dapr-cn-site-official-translation.md`):
+**Rules for the run** (`.hagicode/prompts/dapr-cn-site-official-translation.md` in the dapr-cn-mono root):
 the run stops unless the site repository is on `main` with nothing uncommitted;
 it never pushes, branches, opens a PR, deploys or uses `--no-verify`. `pnpm run verify`
 must pass after the last placement, or the run rolls back its own placements.
@@ -232,3 +232,7 @@ public/         logo, images and robots.txt, served as they are
 scripts/        verification and migration scripts, hugo-urls.txt
 tests/          unit tests
 ```
+
+## License
+
+MIT License. See [LICENSE.md](LICENSE.md).
