@@ -7,6 +7,7 @@ Guide for agents working in this repository. The overview for people is in [READ
 The website of the Dapr Chinese community (cn.dapr.io), built with Astro and Pagefind. It was migrated from Hugo; its URLs and feeds must keep working.
 
 - Default branch `main`. Workflow form `local-hub-source`: commit on `main` and push to `origin`, which is the hub. Never push to the `github` remote.
+- `.gitea/workflows/sync-main.yml` relays `main` from the hub to GitHub, fast-forward only. Do not add a push mirror or a second sync workflow next to it.
 - Node 24 (`.devcontainer/Dockerfile`, CI). pnpm comes from `packageManager` in `package.json`; run `corepack enable` first.
 
 ## Commands
